@@ -1,0 +1,37 @@
+%% System Architecture: Social Media Misinformation Detection
+%% Owner: Hung · Source for Figure "System Architecture" in the report
+%% Rendered by docs/architecture_diagram.html (keep both copies in sync).
+%% Colors: blue = frontend, green = Python backend modules, yellow = data.
+
+flowchart TB
+    User(["User"])
+
+    M1["<b>Module 1: User Interface</b><br/>upload form + results page<br/><i>HTML · CSS · JavaScript</i>"]
+    M2["<b>Module 2: Input Processing</b><br/>SocialMediaPost<br/>validate file type, size, fields<br/><i>Python · Pillow</i>"]
+    M3["<b>Module 3: Multimedia Analyzer</b><br/>MultimediaAnalyzer<br/>caption parsing · EXIF · user evidence<br/><i>Python · Pillow</i>"]
+    FB[("<b>Fact base</b><br/>EvidenceManager<br/>Facts + derived comparisons<br/><i>Python</i>")]
+    M4["<b>Module 4: Knowledge Base</b><br/>KnowledgeBase<br/>expert IF-THEN rules<br/><i>Python</i>"]
+    RJ[/"<b>rules/rules.json</b><br/><i>JSON</i>"/]
+    M5["<b>Module 5: Inference Engine</b><br/>InferenceEngine<br/>match rules · risk score<br/><i>Python</i>"]
+    M6["<b>Module 6: Results Generator</b><br/>ReportGenerator<br/>label + explanation<br/><i>Python</i>"]
+
+    User -- "post + evidence" --> M1
+    M1 -- "POST /analyze" --> M2
+    M2 -- "validated post" --> M3
+    M3 -- "writes Facts" --> FB
+    RJ -- "loads" --> M4
+    M4 -- "rules" --> M5
+    FB -- "reads Facts" --> M5
+    M5 -- "triggered rules + risk score" --> M6
+    FB -. "facts used as evidence" .-> M6
+    M6 -- "report JSON" --> M1
+    M1 -- "result" --> User
+
+    classDef user fill:#eeeeee,stroke:#616161,color:#212121
+    classDef frontend fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d2c4f
+    classDef backend fill:#e8f5e9,stroke:#43a047,stroke-width:2px,color:#123d17
+    classDef data fill:#fff8e1,stroke:#f9a825,stroke-width:2px,color:#4e3b00
+    class User user
+    class M1 frontend
+    class M2,M3,M4,M5,M6 backend
+    class FB,RJ data

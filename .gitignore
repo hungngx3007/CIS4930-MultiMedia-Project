@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local / secrets
+.env
+.claude/settings.local.json
+CLAUDE.md
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

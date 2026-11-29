@@ -1,0 +1,47 @@
+[
+  {
+    "id": "S1",
+    "name": "Claimed date does not match the original image date",
+    "logic": "all",
+    "conditions": [
+      {
+        "fact": "date_mismatch",
+        "op": "==",
+        "value": true
+      }
+    ],
+    "effect": "misleading",
+    "weight": 40,
+    "explanation": "The post claims {claimed_date}, but the image was originally taken on {original_image_date}."
+  },
+  {
+    "id": "S2",
+    "name": "Claimed location does not match the original image location",
+    "logic": "all",
+    "conditions": [
+      {
+        "fact": "location_mismatch",
+        "op": "==",
+        "value": true
+      }
+    ],
+    "effect": "misleading",
+    "weight": 30,
+    "explanation": "The post claims the image shows {claimed_location}, but it was originally taken in {original_image_location}."
+  },
+  {
+    "id": "S3",
+    "name": "Claim is backed by supporting sources",
+    "logic": "all",
+    "conditions": [
+      {
+        "fact": "has_supporting_sources",
+        "op": "==",
+        "value": true
+      }
+    ],
+    "effect": "support",
+    "weight": -10,
+    "explanation": "{supporting_source_count} independent source(s) support the post."
+  }
+]

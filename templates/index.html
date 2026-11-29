@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misinformation Check</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Social Media Misinformation Check</h1>
+    <p>Upload a post's image and caption. The expert system turns them into facts, applies its IF-THEN rules
+       and explains the result.</p>
+  </header>
+
+  <main>
+    <form id="post-form" enctype="multipart/form-data" novalidate>
+      <fieldset>
+        <legend>The post</legend>
+        <label for="image">Image (.jpg, .jpeg or .png, up to 10 MB) *</label>
+        <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+
+        <label for="caption">Caption *</label>
+        <textarea id="caption" name="caption" rows="3" required></textarea>
+
+        <label for="post_date">Post date</label>
+        <input type="date" id="post_date" name="post_date">
+
+        <div class="row">
+          <div>
+            <label for="claimed_date">Date the post claims</label>
+            <input type="date" id="claimed_date" name="claimed_date">
+          </div>
+          <div>
+            <label for="claimed_location">Location the post claims</label>
+            <input type="text" id="claimed_location" name="claimed_location" placeholder="e.g. florida">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Verification evidence (optional)</legend>
+        <p class="hint">Fill in only what you have checked. Leave a field empty if you don't know.</p>
+        <div class="row">
+          <div>
+            <label for="original_image_date">Original image date</label>
+            <input type="date" id="original_image_date" name="original_image_date">
+          </div>
+          <div>
+            <label for="original_image_location">Original image location</label>
+            <input type="text" id="original_image_location" name="original_image_location"
+                   placeholder="e.g. houston, texas">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="supporting_source_count">Number of supporting sources</label>
+            <input type="number" id="supporting_source_count" name="supporting_source_count" min="0" step="1">
+          </div>
+          <div>
+            <label for="factcheck_verdict">Fact-check verdict</label>
+            <input type="text" id="factcheck_verdict" name="factcheck_verdict" placeholder="e.g. false">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="source_is_satire">Source is a satire site</label>
+            <select id="source_is_satire" name="source_is_satire">
+              <option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option>
+            </select>
+          </div>
+          <div>
+            <label for="manipulation_suspected">Image manipulation suspected</label>
+            <select id="manipulation_suspected" name="manipulation_suspected">
+              <option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="headline_contradicts_article">Headline contradicts the article</label>
+            <select id="headline_contradicts_article" name="headline_contradicts_article">
+              <option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option>
+            </select>
+          </div>
+          <div>
+            <label for="image_prior_event">Image is from an earlier event</label>
+            <select id="image_prior_event" name="image_prior_event">
+              <option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="submit">Analyze post</button>
+    </form>
+
+    <section id="errors" class="errors" hidden></section>
+
+    <section id="results" hidden>
+      <h2>Result</h2>
+      <div class="summary">
+        <span id="label" class="label"></span>
+        <span>Risk score: <strong id="risk-score"></strong> / 100</span>
+      </div>
+      <p id="explanation"></p>
+
+      <h3>Triggered rules</h3>
+      <ul id="rules"></ul>
+
+      <h3>Facts</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Value</th><th>Source</th><th>Confidence</th><th>Note</th></tr></thead>
+          <tbody id="facts"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
